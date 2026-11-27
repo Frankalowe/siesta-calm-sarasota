@@ -1,11 +1,11 @@
 :root {
-  --espresso: #3f2a24;
-  --terra: #bb7462;
-  --blush: #ffe0d9;
-  --butter: #fff7a2;
-  --alabaster: #f5f5f5;
-  --muted: #606060;
-  --border: #e5d8d3;
+  --espresso: #1d352d;
+  --terra: #52826c;
+  --blush: #dfece5;
+  --butter: #f2ebd9;
+  --alabaster: #f4f7f5;
+  --muted: #4b5e56;
+  --border: #cfe0d6;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #fffaf8; color: var(--espresso); line-height: 1.65; }
