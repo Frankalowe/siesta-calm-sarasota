@@ -56,7 +56,7 @@ h3 { font-size: 1.15rem; margin-block: 0 0.5rem; }
 .story-banner { border-radius: 16px; aspect-ratio: 16 / 9; object-fit: cover; }
 
 .eyebrow { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terra); margin-block: 0 0.6rem; }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.25rem; margin-block-start: 2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1.25rem; margin-block-start: 2rem; }
 .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
 .card img { inline-size: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .card-body { padding: 1.5rem; }
@@ -90,7 +90,7 @@ details p { color: var(--muted); margin-block: 0.7rem 0; }
 .field input { font: inherit; font-size: max(1rem, 1em); min-block-size: 48px; padding: 0.6rem 0.85rem; border-radius: 10px; border: 1px solid #cdbcb6; }
 .status { min-block-size: 1.4rem; margin-block: 0.75rem 0 0; font-weight: 600; color: var(--terra); }
 .site-footer { background: var(--espresso); color: #f5e9e4; padding-block: 3rem; font-size: 0.9rem; }
-.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 2rem; }
 .footer-grid strong { display: block; color: #fff; margin-block-end: 0.4rem; }
 .footer-grid p { margin: 0.2rem 0; }
 
@@ -193,5 +193,69 @@ details p { color: var(--muted); margin-block: 0.7rem 0; }
   }
   .card:hover img, .disc-card:hover img, .coach-card:hover img, .brief:hover img, .case:hover img {
     transform: scale(1.04);
+  }
+}
+
+
+/* === Mobile-First Responsive Hardening === */
+html, body {
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  .container,
+  .header-inner {
+    inline-size: min(100% - 1.75rem, 1200px);
+  }
+
+  .hero {
+    min-block-size: auto;
+    padding-block: 3rem 2.75rem;
+  }
+
+  .hero-actions,
+  .hero-cta,
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn,
+  .hero-cta .btn,
+  .actions .btn {
+    inline-size: 100%;
+    text-align: center;
+  }
+
+  .coach-stats,
+  .hero-metrics,
+  .studio-stats,
+  .story-metrics,
+  .stat-panel {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+
+  .audit-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reel-video {
+    aspect-ratio: 16 / 10;
+  }
+
+  .reel-bar {
+    position: static;
+    background: #111318;
+    padding: 0.9rem 1rem;
+  }
+
+  .reel-toggle {
+    inline-size: 100%;
+  }
+
+  .site-menu {
+    inline-size: min(88dvw, 22rem);
+    inset-inline-end: 0.875rem;
   }
 }
